@@ -1,0 +1,329 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Theme tokens — consumed as Tailwind utilities (bg-ivory, text-page, etc.)
+   and as CSS variables (var(--color-walnut)).
+--------------------------------------------------------------------------- */
+@theme {
+  /* Brand palette */
+  --color-ivory: #F5F1E9;
+  --color-charcoal: #24211E;
+  --color-walnut: #916B49;
+  --color-sand: #D9CCBA;
+  --color-white: #FFFFFF;
+
+  /* Supporting colours */
+  --color-ink-muted: #6B6157;
+  --color-ink-faint: #8A7F74;
+  --color-line: #E3D9C9;
+  --color-line-strong: #C4B49E;
+  --color-field-border: #8F7C66;
+  --color-surface: #EFE9DD;
+  --color-surface-raised: #FFFFFF;
+  --color-charcoal-hover: #38332D;
+  --color-walnut-deep: #77553A;
+  --color-ivory-hover: #ECE5D7;
+  --color-focus: #77553A;
+  --color-success: #3F5D46;
+  --color-success-soft: #E6EDE2;
+  --color-error: #8A3B2E;
+  --color-error-soft: #F4E2DD;
+
+  /* Type scale */
+  --text-hero: clamp(2.75rem, 1.8rem + 4.5vw, 5.5rem);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 500;
+
+  --text-page: clamp(2.25rem, 1.7rem + 2.6vw, 3.75rem);
+  --text-page--line-height: 1.05;
+  --text-page--letter-spacing: -0.015em;
+  --text-page--font-weight: 500;
+
+  --text-section: clamp(1.75rem, 1.45rem + 1.5vw, 2.75rem);
+  --text-section--line-height: 1.1;
+  --text-section--letter-spacing: -0.01em;
+  --text-section--font-weight: 500;
+
+  --text-subheading: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
+  --text-subheading--line-height: 1.35;
+  --text-subheading--letter-spacing: -0.005em;
+  --text-subheading--font-weight: 500;
+
+  --text-lead: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --text-lead--line-height: 1.7;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.7;
+
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.6;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.14em;
+  --text-label--font-weight: 600;
+
+  --text-button: 0.8125rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.1em;
+  --text-button--font-weight: 600;
+
+  /* Layout */
+  --spacing-gutter: clamp(1.25rem, 0.9rem + 1.5vw, 3rem);
+  --spacing-section: clamp(4rem, 3rem + 4.5vw, 7.5rem);
+  --spacing-section-sm: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+
+  --container-content: 72rem;
+  --container-wide: 90rem;
+  --container-narrow: 48rem;
+
+  /* Radius — 2px is the default surface radius; larger radii are rare */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 9999px;
+
+  /* Elevation — warm, low-contrast shadows */
+  --shadow-soft: 0 1px 2px rgb(36 33 30 / 0.05), 0 10px 30px -18px rgb(36 33 30 / 0.18);
+  --shadow-lifted: 0 2px 4px rgb(36 33 30 / 0.06), 0 24px 60px -28px rgb(36 33 30 / 0.28);
+
+  /* Motion */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-out-soft);
+
+  /* Entrance animations — applied with motion-safe: so reduced motion never sees them.
+     Durations mirror motionDurations.reveal / .image in src/lib/motion.ts. */
+  --animate-rise: rise 550ms var(--ease-out-soft) both;
+  --animate-reveal: reveal 650ms var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Breakpoints (documented explicitly; values match Tailwind defaults) */
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 96rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), ui-serif, Georgia, "Times New Roman", serif;
+}
+
+:root {
+  color-scheme: light;
+  --border-hairline: 1px;
+  --border-strong: 2px;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 350ms;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory font-sans text-body text-charcoal;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif;
+    font-weight: 500;
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: var(--border-hairline);
+    text-underline-offset: 0.2em;
+    transition: color var(--duration-fast) var(--ease-out-soft);
+  }
+
+  a:hover {
+    color: var(--color-walnut-deep);
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  select,
+  textarea {
+    color: var(--color-charcoal);
+    background-color: var(--color-surface-raised);
+    border: var(--border-hairline) solid var(--color-field-border);
+    border-radius: var(--radius-xs);
+    transition:
+      border-color var(--duration-fast) var(--ease-out-soft),
+      background-color var(--duration-fast) var(--ease-out-soft);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]):hover,
+  select:hover,
+  textarea:hover {
+    border-color: var(--color-ink-muted);
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    accent-color: var(--color-walnut);
+  }
+
+  ::placeholder {
+    color: var(--color-ink-muted);
+    opacity: 1;
+  }
+
+  :focus-visible {
+    outline: var(--border-strong) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    color: var(--color-white);
+    background-color: var(--color-walnut);
+  }
+
+  hr {
+    border: 0;
+    border-top: var(--border-hairline) solid var(--color-line);
+  }
+
+  img,
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Motion reveals never hide content for reduced-motion visitors. */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Full-screen product photograph viewer — native modal dialog (Phase 08.03).
+   The dark surface is the dialog itself; the backdrop covers the moment the
+   modal is entering. Entrance and exit motion are opt-in via
+   prefers-reduced-motion.
+--------------------------------------------------------------------------- */
+.product-viewer {
+  overscroll-behavior: contain;
+}
+
+.product-viewer::backdrop {
+  background-color: rgb(20 18 16 / 0.94);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-viewer[open] {
+    animation: viewer-in 260ms var(--ease-out-soft);
+  }
+
+  .product-viewer[open]::backdrop {
+    animation: viewer-backdrop-in 260ms var(--ease-out-soft);
+  }
+
+  /* Exit runs before dialog.close() so dismissal never cuts to black. */
+  .product-viewer[open][data-closing] {
+    animation: viewer-out 180ms var(--ease-out-soft) forwards;
+  }
+
+  .product-viewer[open][data-closing]::backdrop {
+    animation: viewer-backdrop-out 180ms var(--ease-out-soft) forwards;
+  }
+}
+
+@keyframes viewer-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.997);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes viewer-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes viewer-out {
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.997);
+  }
+}
+
+@keyframes viewer-backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
