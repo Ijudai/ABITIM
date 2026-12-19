@@ -2,13 +2,18 @@
 
 import { motion } from "motion/react";
 import type { ReactNode } from "react";
-import { buildImageReveal, revealViewport } from "@/lib/motion";
+import {
+  buildImageMaskReveal,
+  buildImageReveal,
+  revealViewport,
+} from "@/lib/motion";
 
 type ImageRevealProps = {
   children: ReactNode;
   className?: string;
   delay?: number;
   amount?: number;
+  variant?: "settle" | "mask";
 };
 
 export function ImageReveal({
@@ -16,6 +21,7 @@ export function ImageReveal({
   className,
   delay = 0,
   amount,
+  variant = "settle",
 }: ImageRevealProps) {
   return (
     <motion.div
@@ -24,7 +30,11 @@ export function ImageReveal({
       initial="hidden"
       whileInView="visible"
       viewport={{ ...revealViewport, amount: amount ?? revealViewport.amount }}
-      variants={buildImageReveal(delay)}
+      variants={
+        variant === "mask"
+          ? buildImageMaskReveal(delay)
+          : buildImageReveal(delay)
+      }
     >
       {children}
     </motion.div>

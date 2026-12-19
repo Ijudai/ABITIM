@@ -93,7 +93,7 @@ export function MobileNavigation({ tone = "default" }: { tone?: NavigationTone }
                   <NavLink
                     href={item.href}
                     onNavigate={closeMenu}
-                    className="flex min-h-14 items-center font-serif text-subheading text-charcoal transition-[color,text-decoration-color] duration-150 hover:text-walnut-deep focus-visible:outline-offset-2 aria-[current=page]:text-walnut-deep aria-[current=page]:underline aria-[current=page]:decoration-walnut aria-[current=page]:underline-offset-8"
+                    className="flex min-h-14 items-center font-serif text-subheading text-charcoal transition-[color,background-color,text-decoration-color] duration-150 hover:text-walnut-deep active:bg-surface active:text-walnut-deep focus-visible:outline-offset-2 aria-[current=page]:text-walnut-deep aria-[current=page]:underline aria-[current=page]:decoration-walnut aria-[current=page]:underline-offset-8"
                   >
                     {item.label}
                   </NavLink>

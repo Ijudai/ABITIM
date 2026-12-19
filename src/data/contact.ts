@@ -123,7 +123,7 @@ export const contactContent: ContactPageContent = {
   social: {
     eyebrow: "Elsewhere",
     title: "Find Abitim online.",
-    description: "Verified Abitim profiles, when they are available.",
+    description: "Follow Abitim on social media.",
   },
   closing: {
     eyebrow: "Continue the conversation",

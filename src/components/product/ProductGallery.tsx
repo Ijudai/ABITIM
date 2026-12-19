@@ -284,12 +284,12 @@ export function ProductGallery({
           sizes="(min-width: 1024px) 55vw, 100vw"
           quality={80}
           priority
-          className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+          className="object-cover transition-transform duration-700 ease-out-soft group-hover:scale-[1.02] group-focus-visible:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-visible:scale-100"
           style={{ objectPosition: current.focalPoint ?? "50% 50%" }}
         />
         <span
           aria-hidden="true"
-          className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-xs border border-line-strong/80 bg-ivory/95 px-2.5 py-1.5 font-sans text-label uppercase text-charcoal backdrop-blur-sm transition-colors duration-150 group-hover:bg-ivory"
+          className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-xs border border-line-strong/80 bg-ivory/95 px-2.5 py-1.5 font-sans text-label uppercase text-charcoal backdrop-blur-sm transition-colors duration-150 group-hover:bg-ivory group-focus-visible:bg-ivory"
         >
           <Maximize2 className="size-3.5" />
           {viewer.expandLabel}
@@ -335,7 +335,7 @@ export function ProductGallery({
                     "group relative block aspect-square w-full overflow-hidden rounded-xs border-2 transition-[border-color] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal",
                     isActive
                       ? "border-walnut"
-                      : "border-transparent hover:border-line-strong",
+                      : "border-transparent hover:border-line-strong focus-visible:border-line-strong active:border-line-strong",
                   )}
                 >
                   <Image
@@ -346,7 +346,7 @@ export function ProductGallery({
                     quality={75}
                     className={cn(
                       "object-cover transition-opacity duration-150",
-                      isActive ? "opacity-100" : "opacity-80 group-hover:opacity-100",
+                      isActive ? "opacity-100" : "opacity-80 group-hover:opacity-100 group-focus-visible:opacity-100",
                     )}
                     style={{ objectPosition: image.focalPoint ?? "50% 50%" }}
                   />
@@ -399,7 +399,7 @@ export function ProductGallery({
                     onClick={toggleZoom}
                     aria-pressed={isZoomed}
                     aria-label={isZoomed ? viewer.zoomOutLabel : viewer.zoomInLabel}
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xs px-3 font-sans text-label uppercase text-ivory transition-colors duration-150 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xs px-3 font-sans text-label uppercase text-ivory transition-colors duration-150 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory active:bg-white/15"
                   >
                     {isZoomed ? (
                       <ZoomOut aria-hidden="true" className="size-4" />
@@ -415,7 +415,7 @@ export function ProductGallery({
                   type="button"
                   onClick={closeViewer}
                   aria-label={viewer.closeLabel}
-                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-xs text-ivory transition-colors duration-150 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
+                  className="inline-flex size-11 shrink-0 items-center justify-center rounded-xs text-ivory transition-colors duration-150 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory active:bg-white/15"
                 >
                   <X aria-hidden="true" className="size-5" />
                 </button>
@@ -492,7 +492,7 @@ export function ProductGallery({
                               "group relative block size-11 overflow-hidden rounded-xs border-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory sm:size-12",
                               isActive
                                 ? "border-ivory"
-                                : "border-white/25 hover:border-white/60",
+                                : "border-white/25 hover:border-white/60 active:border-white/60",
                             )}
                           >
                             <Image
@@ -503,7 +503,7 @@ export function ProductGallery({
                               quality={75}
                               className={cn(
                                 "object-cover transition-opacity duration-150",
-                                isActive ? "opacity-100" : "opacity-70 group-hover:opacity-100",
+                                isActive ? "opacity-100" : "opacity-70 group-hover:opacity-100 group-focus-visible:opacity-100",
                               )}
                               style={{
                                 objectPosition: image.focalPoint ?? "50% 50%",
@@ -524,7 +524,7 @@ export function ProductGallery({
                     type="button"
                     onClick={() => selectImage(index - 1)}
                     aria-label={viewer.previousLabel}
-                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-xs border border-white/20 text-ivory transition-colors duration-150 hover:border-white/40 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
+                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-xs border border-white/20 text-ivory transition-colors duration-150 hover:border-white/40 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory active:border-white/40 active:bg-white/10"
                   >
                     <ChevronLeft aria-hidden="true" className="size-5" />
                   </button>
@@ -532,7 +532,7 @@ export function ProductGallery({
                     type="button"
                     onClick={() => selectImage(index + 1)}
                     aria-label={viewer.nextLabel}
-                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-xs border border-white/20 text-ivory transition-colors duration-150 hover:border-white/40 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
+                    className="inline-flex size-12 shrink-0 items-center justify-center rounded-xs border border-white/20 text-ivory transition-colors duration-150 hover:border-white/40 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory active:border-white/40 active:bg-white/10"
                   >
                     <ChevronRight aria-hidden="true" className="size-5" />
                   </button>

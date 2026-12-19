@@ -34,6 +34,7 @@ export type SiteConfig = {
   /** Remains null until a verified profile is supplied; never render placeholders. */
   instagramUrl: string | null;
   facebookUrl: string | null;
+  /** Remains null until the TikTok profile exists; the icon appears once set. */
   tiktokUrl: string | null;
   /** Additional verified profiles; empty until supplied. */
   otherSocialLinks: readonly SocialLink[];
@@ -49,7 +50,7 @@ export const siteConfig: SiteConfig = {
   address: "9, Hilltop Estate, Ota Road, Lagos, Nigeria.",
   email: null,
   openingHours: null,
-  instagramUrl: null,
+  instagramUrl: "https://www.instagram.com/abitimluxury/",
   facebookUrl: null,
   tiktokUrl: null,
   otherSocialLinks: [],

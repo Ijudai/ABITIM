@@ -19,13 +19,13 @@ function SignatureRow({ item, mirrored }: SignatureRowProps) {
     ? "lg:col-span-6 lg:col-start-7"
     : "lg:col-span-7 lg:col-start-1";
   const textColumn = mirrored
-    ? "lg:col-span-4 lg:col-start-1 lg:row-start-1"
+    ? "lg:col-span-5 lg:col-start-1 lg:row-start-1"
     : "lg:col-span-4 lg:col-start-9";
 
   return (
     <Reveal
       as="li"
-      className="grid grid-cols-1 gap-6 py-10 md:py-12 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:py-12"
+      className="grid grid-cols-1 gap-6 py-10 md:py-12 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:py-10"
     >
       <div className={imageColumn}>
         <SignatureMedia
@@ -52,7 +52,7 @@ export function SignatureFurniture() {
       aria-labelledby="signature-furniture-heading"
       className="border-t border-line bg-ivory"
     >
-      <Container className="py-section-sm lg:py-section">
+      <Container className="py-section-sm lg:py-24">
         <Reveal className="grid gap-6 md:grid-cols-12 md:items-end md:gap-8">
           <SectionHeading
             id="signature-furniture-heading"
@@ -66,7 +66,7 @@ export function SignatureFurniture() {
           </p>
         </Reveal>
 
-        <ul className="mt-12 divide-y divide-line lg:mt-16">
+        <ul className="mt-12 divide-y divide-line lg:mt-14">
           {signatureFurniture.items.map((item, index) => (
             <SignatureRow key={item.id} item={item} mirrored={index % 2 === 1} />
           ))}

@@ -55,7 +55,7 @@ export function AboutSpaces() {
                 <h3 className="text-subheading">
                   <Link
                     href={`/furniture#${collection.id}`}
-                    className="underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-walnut-deep hover:underline hover:decoration-line-strong group-hover:underline group-hover:decoration-line-strong focus-visible:underline focus-visible:decoration-line-strong"
+                    className="underline-draw group-hover:underline-draw-on group-hover:text-walnut-deep focus-visible:underline-draw-on focus-visible:text-walnut-deep active:underline-draw-on active:text-walnut-deep"
                   >
                     {collection.name}
                     <span className="sr-only">

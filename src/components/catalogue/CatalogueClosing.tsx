@@ -23,9 +23,9 @@ export function CatalogueClosing() {
 
           <Link
             href={backLink.href}
-            className="inline-flex min-h-11 min-w-11 items-center self-start font-sans text-small text-ivory underline decoration-sand/40 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-sand hover:decoration-sand focus-visible:outline-ivory md:self-auto"
+            className="group inline-flex min-h-11 min-w-11 items-center self-start font-sans text-small text-ivory underline decoration-sand/40 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-sand hover:decoration-sand focus-visible:outline-ivory active:text-sand active:decoration-sand md:self-auto"
           >
-            <span aria-hidden="true" className="mr-2">
+            <span aria-hidden="true" className="arrow-nudge arrow-nudge-up mr-2">
               ↑
             </span>
             {backLink.label}

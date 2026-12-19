@@ -8,6 +8,7 @@ export const motionDurations = {
   base: 0.35,
   reveal: 0.55,
   image: 0.65,
+  mask: 0.9,
 } as const;
 
 function tween(duration: number, delay: number): Transition {
@@ -27,6 +28,21 @@ export function buildImageReveal(delay = 0) {
   return {
     hidden: { opacity: 0, y: 10 },
     visible: { opacity: 1, y: 0, transition: tween(motionDurations.image, delay) },
+  };
+}
+
+/**
+ * Aperture reveal for large photographs: the frame starts slightly inset and
+ * settles to full bleed. Transform-free, so big images never shift layout.
+ */
+export function buildImageMaskReveal(delay = 0) {
+  return {
+    hidden: { opacity: 0, clipPath: "inset(7% 4% 7% 4%)" },
+    visible: {
+      opacity: 1,
+      clipPath: "inset(0% 0% 0% 0%)",
+      transition: tween(motionDurations.mask, delay),
+    },
   };
 }
 

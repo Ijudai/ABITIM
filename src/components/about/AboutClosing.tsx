@@ -42,7 +42,7 @@ export function AboutClosing() {
                   className="group flex min-h-16 items-center justify-between gap-6 py-5 focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <span>
-                    <span className="block font-serif text-subheading text-charcoal underline-offset-4 transition-[color,text-decoration-color] duration-200 group-hover:text-walnut-deep group-hover:underline group-hover:decoration-line-strong">
+                    <span className="underline-draw block font-serif text-subheading text-charcoal group-hover:underline-draw-on group-hover:text-walnut-deep group-focus-visible:underline-draw-on group-focus-visible:text-walnut-deep group-active:underline-draw-on group-active:text-walnut-deep">
                       {link.label}
                     </span>
                     <span className="mt-1 block text-small text-ink-muted">
@@ -51,7 +51,7 @@ export function AboutClosing() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="shrink-0 text-walnut-deep transition-colors duration-200 group-hover:text-charcoal"
+                    className="arrow-nudge arrow-nudge-right shrink-0 text-walnut-deep group-hover:text-charcoal group-focus-visible:text-charcoal group-active:text-charcoal"
                   >
                     →
                   </span>

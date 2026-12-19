@@ -68,7 +68,7 @@ export function CatalogueRooms() {
                 key={category.id}
                 id={category.id}
                 aria-labelledby={`${category.id}-heading`}
-                className="grid scroll-mt-24 grid-cols-1 gap-6 py-10 md:py-12 lg:scroll-mt-44 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:py-14"
+                className="grid scroll-mt-24 grid-cols-1 gap-6 py-10 md:py-12 lg:scroll-mt-44 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:py-12"
               >
                 <div
                   className={cn(
@@ -86,8 +86,9 @@ export function CatalogueRooms() {
 
                 <div
                   className={cn(
-                    "lg:col-span-4",
-                    mirrored ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-9",
+                    mirrored
+                      ? "lg:col-span-5 lg:col-start-1 lg:row-start-1"
+                      : "lg:col-span-4 lg:col-start-9",
                   )}
                 >
                   <p aria-hidden="true" className="font-sans text-label uppercase text-walnut-deep">
@@ -118,17 +119,20 @@ export function CatalogueRooms() {
                           >
                             <Link
                               href={`/furniture/${product.slug}`}
-                              className="group flex min-h-12 items-center justify-between gap-4 py-3 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
+                              className="group flex min-h-12 items-center justify-between gap-4 py-3 transition-colors duration-150 hover:bg-ivory-hover/70 focus-visible:bg-ivory-hover/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal active:bg-ivory-hover"
                             >
                               <span className="min-w-0">
-                                <span className="block text-body text-charcoal transition-colors duration-150 group-hover:text-walnut-deep">
+                                <span className="underline-draw block text-body text-charcoal group-hover:underline-draw-on group-hover:text-walnut-deep group-focus-visible:underline-draw-on group-focus-visible:text-walnut-deep group-active:underline-draw-on group-active:text-walnut-deep">
                                   {product.name}
                                 </span>
                                 <span className="mt-0.5 block text-small text-ink-muted">
                                   {meta}
                                 </span>
                               </span>
-                              <span aria-hidden="true" className="text-walnut-deep">
+                              <span
+                                aria-hidden="true"
+                                className="arrow-nudge arrow-nudge-right text-walnut-deep"
+                              >
                                 →
                               </span>
                             </Link>

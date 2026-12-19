@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local image-generation masters (not served, not part of the site)
 /vibe_images/
+
+.vercel
+.env*

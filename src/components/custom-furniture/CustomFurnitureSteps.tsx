@@ -26,10 +26,14 @@ export function CustomFurnitureSteps() {
           </p>
         </Reveal>
 
-        <Reveal>
-          <ol className="mt-12 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-10">
-          {items.map((item) => (
-            <li key={item.index} className="border-t border-line pt-6 md:pt-8">
+        <ol className="mt-12 grid gap-10 md:mt-14 md:grid-cols-3 md:gap-10">
+          {items.map((item, index) => (
+            <Reveal
+              as="li"
+              key={item.index}
+              delay={index * 0.06}
+              className="border-t border-line pt-6 md:pt-8"
+            >
               <p
                 aria-hidden="true"
                 className="font-serif text-page leading-none text-walnut"
@@ -40,10 +44,11 @@ export function CustomFurnitureSteps() {
               <p className="mt-3 max-w-sm text-body text-ink-muted">
                 {item.description}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ol>
 
+        <Reveal>
           <p className="mt-10 max-w-xl border-t border-line-strong/60 pt-4 text-small text-ink-muted">
             {note}
           </p>

@@ -46,7 +46,7 @@ function CollectionCard({
           <h3 className={featured ? "text-section" : "text-subheading"}>
             <Link
               href={collection.href}
-              className="underline-offset-4 transition-[color,text-decoration-color] duration-200 hover:text-walnut-deep hover:underline hover:decoration-line-strong group-hover:underline group-hover:decoration-line-strong focus-visible:underline focus-visible:decoration-line-strong"
+              className="underline-draw group-hover:underline-draw-on group-hover:text-walnut-deep focus-visible:underline-draw-on focus-visible:text-walnut-deep active:underline-draw-on active:text-walnut-deep"
             >
               {collection.name}
               <span className="sr-only"> — view this room in the catalogue</span>
@@ -78,7 +78,7 @@ export function FeaturedCollections() {
       aria-labelledby="featured-collections-heading"
       className="border-t border-line bg-ivory"
     >
-      <Container className="py-section-sm lg:py-section">
+      <Container className="py-section-sm lg:py-24">
         <Reveal className="grid gap-6 md:grid-cols-12 md:items-end md:gap-8">
           <SectionHeading
             id="featured-collections-heading"
@@ -92,13 +92,13 @@ export function FeaturedCollections() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-16 lg:mt-16 lg:grid-cols-12 lg:items-start lg:gap-x-12">
+        <div className="mt-10 grid grid-cols-1 gap-y-14 md:grid-cols-2 md:gap-x-8 md:gap-y-16 lg:mt-14 lg:grid-cols-12 lg:items-start lg:gap-x-12">
           <CollectionCard
             collection={featured}
             featured
             className="md:col-span-2 lg:col-span-7"
           />
-          <div className="grid grid-cols-1 gap-y-14 md:col-span-2 md:grid-cols-2 md:gap-x-8 lg:col-span-5 lg:grid-cols-1 lg:gap-y-12">
+          <div className="grid grid-cols-1 gap-y-14 md:col-span-2 md:grid-cols-2 md:gap-x-8 lg:col-span-5 lg:grid-cols-1 lg:gap-y-10">
             {secondary.map((collection, index) => (
               <CollectionCard
                 key={collection.id}

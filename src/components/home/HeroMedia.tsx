@@ -1,30 +1,36 @@
 import Image from "next/image";
 import { getImageAsset } from "@/data/image-assets";
+import { HeroVideo } from "./HeroVideo";
 
 /**
- * Full-bleed hero media layer. The photograph and its scrims are isolated here
- * so a future background video can replace the `Image` without touching the
- * hero layout, copy or overlay stacking.
+ * Full-bleed hero media layer. The photograph is the LCP element and the
+ * permanent fallback; `HeroVideo` mounts a muted looping film above it only
+ * when motion is welcome, fading in over the still once it plays. Scrims sit
+ * above both, so copy legibility never depends on the film's current frame.
  */
 export function HeroMedia() {
   const image = getImageAsset("home.hero");
 
   return (
     <div className="absolute inset-0 -z-10 overflow-hidden bg-charcoal">
-      {image.src ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes="100vw"
-          quality={80}
-          loading="eager"
-          fetchPriority="high"
-          className="object-cover object-[55%_50%] md:object-[50%_58%] lg:object-[50%_62%]"
-        />
-      ) : (
-        <div aria-hidden="true" className="absolute inset-0 bg-sand" />
-      )}
+      <div className="parallax-hero absolute inset-0">
+        {image.src ? (
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            sizes="100vw"
+            quality={80}
+            loading="eager"
+            fetchPriority="high"
+            className="object-cover object-[55%_50%] md:object-[50%_58%] lg:object-[50%_62%]"
+          />
+        ) : (
+          <div aria-hidden="true" className="absolute inset-0 bg-sand" />
+        )}
+
+        {image.src ? <HeroVideo /> : null}
+      </div>
 
       {/* Header legibility over the photograph's bright ceiling. */}
       <div

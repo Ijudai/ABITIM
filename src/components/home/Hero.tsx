@@ -23,8 +23,10 @@ export function Hero() {
           </h1>
 
           <div className="mt-5 max-w-md border-t border-ivory/30 pt-5 sm:mt-8 sm:pt-7 lg:mt-6">
-            <p className="text-lead text-ivory">{homeHero.description}</p>
-            <div className="mt-5 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:items-center sm:gap-4">
+            <p className="text-lead text-ivory motion-safe:animate-rise motion-safe:[animation-delay:100ms]">
+              {homeHero.description}
+            </p>
+            <div className="mt-5 flex flex-col gap-3 motion-safe:animate-rise motion-safe:[animation-delay:200ms] sm:mt-7 sm:flex-row sm:items-center sm:gap-4">
               <Button
                 href={homeHero.primaryAction.href}
                 size="md"

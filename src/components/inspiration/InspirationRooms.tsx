@@ -43,6 +43,7 @@ export function InspirationRooms() {
                 className="grid gap-6 py-10 lg:grid-cols-12 lg:items-center lg:gap-x-12 lg:py-14"
               >
                 <ImageReveal
+                  variant="mask"
                   className={cn(
                     mirrored ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-7",
                   )}
@@ -58,12 +59,13 @@ export function InspirationRooms() {
                     sizes="(min-width: 1024px) 58vw, 100vw"
                     placeholderLabel="Photography pending"
                     placeholder={<InspirationPlaceholder variant="room" />}
+                    parallax
                     className="aspect-[4/3] lg:aspect-[16/9]"
                   />
                 </ImageReveal>
 
                 <Reveal
-                  delay={0.05}
+                  delay={0.06}
                   className={cn(
                     "lg:col-span-4",
                     mirrored ? "lg:col-start-1 lg:row-start-1" : "lg:col-start-9",

@@ -27,11 +27,12 @@ export function AboutOffers() {
           </p>
         </Reveal>
 
-        <Reveal>
-          <ul className="mt-12 grid border-t border-line md:mt-16 md:grid-cols-2">
+        <ul className="mt-12 grid border-t border-line md:mt-16 md:grid-cols-2">
           {items.map((item, index) => (
-            <li
+            <Reveal
+              as="li"
               key={item.index}
+              delay={index * 0.06}
               className={cn(
                 "pt-8 md:pt-10",
                 index === 0
@@ -52,10 +53,9 @@ export function AboutOffers() {
                   {item.action.label}
                 </Button>
               </div>
-            </li>
+            </Reveal>
           ))}
-          </ul>
-        </Reveal>
+        </ul>
       </Container>
     </section>
   );

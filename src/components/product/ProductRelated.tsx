@@ -35,16 +35,19 @@ export function ProductRelated({ products, roomName }: ProductRelatedProps) {
               <li key={product.slug} className="border-b border-line last:border-b-0">
                 <Link
                   href={`/furniture/${product.slug}`}
-                  className="group flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 transition-colors duration-150 hover:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
+                  className="group flex min-h-14 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 transition-colors duration-150 hover:bg-surface/70 focus-visible:bg-surface/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal active:bg-surface"
                 >
-                  <span className="text-subheading text-charcoal transition-colors duration-150 group-hover:text-walnut-deep">
+                  <span className="underline-draw text-subheading text-charcoal group-hover:underline-draw-on group-hover:text-walnut-deep group-focus-visible:underline-draw-on group-focus-visible:text-walnut-deep group-active:underline-draw-on group-active:text-walnut-deep">
                     {product.name}
                   </span>
                   <span className="flex shrink-0 items-center gap-4">
                     <span className="font-sans text-label uppercase text-ink-muted">
                       {product.type ?? roomName}
                     </span>
-                    <span aria-hidden="true" className="text-body text-walnut-deep">
+                    <span
+                      aria-hidden="true"
+                      className="arrow-nudge arrow-nudge-right text-body text-walnut-deep"
+                    >
                       →
                     </span>
                   </span>

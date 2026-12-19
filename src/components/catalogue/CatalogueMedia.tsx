@@ -93,6 +93,7 @@ export function CatalogueMedia({ caption, className }: CatalogueMediaProps) {
       captionId={captionId}
       sizes="(min-width: 1280px) 1152px, 100vw"
       placeholderLabel="Conceptual artwork"
+      parallax
       className={className}
       placeholder={
         <svg

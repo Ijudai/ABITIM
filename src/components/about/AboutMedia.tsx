@@ -93,6 +93,7 @@ export function AboutMedia({ caption, className }: AboutMediaProps) {
       captionId={captionId}
       sizes="(min-width: 1024px) 42vw, 100vw"
       placeholderLabel="Conceptual artwork"
+      parallax
       className={className}
       placeholder={
         <svg

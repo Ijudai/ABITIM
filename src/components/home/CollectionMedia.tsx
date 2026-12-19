@@ -221,7 +221,7 @@ export function CollectionMedia({
       zoomOnHover={zoomOnHover}
       placeholderLabel="Image placeholder"
       className={cn(
-        "transition-[border-color] duration-200 group-hover:border-line-strong",
+        "transition-[border-color] duration-200 group-hover:border-line-strong group-focus-within:border-line-strong group-active:border-line-strong",
         className,
       )}
       placeholder={

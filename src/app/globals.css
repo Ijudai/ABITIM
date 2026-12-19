@@ -95,9 +95,10 @@
   --default-transition-timing-function: var(--ease-out-soft);
 
   /* Entrance animations — applied with motion-safe: so reduced motion never sees them.
-     Durations mirror motionDurations.reveal / .image in src/lib/motion.ts. */
+     Durations mirror motionDurations.reveal / .image / .mask in src/lib/motion.ts. */
   --animate-rise: rise 550ms var(--ease-out-soft) both;
   --animate-reveal: reveal 650ms var(--ease-out-soft) both;
+  --animate-mask: mask-reveal 900ms var(--ease-out-soft) both;
 
   @keyframes rise {
     from {
@@ -116,6 +117,17 @@
     }
     to {
       opacity: 1;
+    }
+  }
+
+  @keyframes mask-reveal {
+    from {
+      opacity: 0;
+      clip-path: inset(7% 4% 7% 4%);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
     }
   }
 
@@ -259,6 +271,142 @@
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Tactile micro-interactions (Phase 14.03).
+   `.underline-draw` paints the underline as a 1px background gradient that
+   grows from the left via a background-size transition instead of toggling
+   text-decoration, so it eases smoothly, follows currentColor and never
+   shifts layout. Pair with `.underline-draw-on` through any variant:
+   `group-hover:underline-draw-on`.
+--------------------------------------------------------------------------- */
+@utility underline-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: var(--underline-draw-size, 0% 1px);
+  padding-bottom: 0.18em;
+  margin-bottom: -0.18em;
+  transition:
+    background-size 300ms var(--ease-out-soft),
+    color 200ms ease;
+}
+
+@utility underline-draw-on {
+  --underline-draw-size: 100% 1px;
+}
+
+/* Arrow nudge (Phase 14.03): directional arrows ease a few pixels toward the
+   way they point on hover, keyboard focus and press. Motion only runs without
+   a reduced-motion preference; hover is also gated to hover-capable pointers
+   so touch taps never leave a stuck offset. Hover is declared before focus and
+   active so the shorter press offset wins while a pointer is down. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .group:hover .arrow-nudge-right {
+    translate: 3px 0;
+  }
+  .group:hover .arrow-nudge-left {
+    translate: -3px 0;
+  }
+  .group:hover .arrow-nudge-up {
+    translate: 0 -3px;
+  }
+  .group:hover .arrow-nudge-down {
+    translate: 0 3px;
+  }
+  .group:hover .arrow-nudge-diag {
+    translate: 2px -2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow-nudge-right,
+  .arrow-nudge-left,
+  .arrow-nudge-up,
+  .arrow-nudge-down,
+  .arrow-nudge-diag {
+    transition:
+      translate 200ms var(--ease-out-soft),
+      color 200ms ease;
+  }
+
+  .group:focus-visible .arrow-nudge-right {
+    translate: 3px 0;
+  }
+  .group:focus-visible .arrow-nudge-left {
+    translate: -3px 0;
+  }
+  .group:focus-visible .arrow-nudge-up {
+    translate: 0 -3px;
+  }
+  .group:focus-visible .arrow-nudge-down {
+    translate: 0 3px;
+  }
+  .group:focus-visible .arrow-nudge-diag {
+    translate: 2px -2px;
+  }
+
+  .group:active .arrow-nudge-right {
+    translate: 2px 0;
+  }
+  .group:active .arrow-nudge-left {
+    translate: -2px 0;
+  }
+  .group:active .arrow-nudge-up {
+    translate: 0 -2px;
+  }
+  .group:active .arrow-nudge-down {
+    translate: 0 2px;
+  }
+  .group:active .arrow-nudge-diag {
+    translate: 1px -1px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll-driven depth (Phase 14.02). Progressive enhancement: applied only
+   where the browser supports scroll-driven animations and the visitor has not
+   asked for reduced motion, and from md up so small screens stay still.
+   `.parallax-media` bleeds 5% past its frame on every side so its ±4% drift
+   can never expose an edge; `.parallax-hero` lags the hero scroll without
+   needing any bleed because the hero itself scrolls out of view.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+  @supports (animation-timeline: view()) {
+    .parallax-media {
+      animation: parallax-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .parallax-hero {
+      animation: parallax-hero linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes parallax-drift {
+  from {
+    transform: translateY(-4%);
+  }
+  to {
+    transform: translateY(4%);
+  }
+}
+
+@keyframes parallax-hero {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(10%);
   }
 }
 

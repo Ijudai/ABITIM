@@ -93,7 +93,7 @@ export function SectionNav({
                 aria-current={isActive ? "location" : undefined}
                 onClick={() => setActiveId(item.id)}
                 className={cn(
-                  "group relative flex h-full min-h-14 items-center gap-3 py-3 transition-colors duration-150 hover:bg-surface focus-visible:bg-surface lg:min-h-16",
+                  "group relative flex h-full min-h-14 items-center gap-3 py-3 transition-colors duration-150 hover:bg-surface focus-visible:bg-surface active:bg-surface lg:min-h-16",
                   linkClassName,
                 )}
               >
@@ -112,7 +112,7 @@ export function SectionNav({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "ml-auto text-body transition-colors duration-150",
+                    "arrow-nudge arrow-nudge-down ml-auto text-body",
                     isActive ? "text-charcoal" : "text-walnut-deep",
                   )}
                 >

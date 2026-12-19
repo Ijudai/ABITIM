@@ -8,7 +8,7 @@ import { siteConfig } from "@/lib/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const contactLinkClasses =
-  "inline-flex min-h-11 items-center underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:text-walnut-deep hover:decoration-walnut focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex min-h-11 items-center underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:text-walnut-deep hover:decoration-walnut focus-visible:outline-2 focus-visible:outline-offset-2 active:text-walnut-deep active:decoration-walnut";
 
 function DetailRow({ label, children }: { label: string; children: ReactNode }) {
   return (

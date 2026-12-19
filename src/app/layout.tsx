@@ -50,7 +50,7 @@ export default function RootLayout({
     >
       <body id="top" className="flex min-h-full flex-col">
         <noscript>
-          <style>{`[data-reveal]{opacity:1!important;transform:none!important}header[data-overlay]{background-color:#F5F1E9!important;border-bottom-color:#E3D9C9!important}header[data-overlay] nav a,header[data-overlay] a[href="/"] span,header[data-overlay] button[aria-controls]{color:#24211E!important}header[data-overlay] a:focus-visible,header[data-overlay] button:focus-visible{outline-color:#24211E!important}`}</style>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important;clip-path:none!important}header[data-overlay]{background-color:#F5F1E9!important;border-bottom-color:#E3D9C9!important}header[data-overlay] nav a,header[data-overlay] a[href="/"] span,header[data-overlay] button[aria-controls]{color:#24211E!important}header[data-overlay] a:focus-visible,header[data-overlay] button:focus-visible{outline-color:#24211E!important}`}</style>
         </noscript>
         <a
           href="#main-content"

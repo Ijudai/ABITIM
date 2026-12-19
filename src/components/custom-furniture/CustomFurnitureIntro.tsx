@@ -52,7 +52,7 @@ export function CustomFurnitureIntro() {
             </div>
           </div>
 
-          <div className="motion-safe:animate-reveal motion-safe:[animation-delay:120ms] lg:col-span-5">
+          <div className="motion-safe:animate-mask motion-safe:[animation-delay:120ms] lg:col-span-5">
             <CustomFurnitureMedia
               caption={mediaCaption}
               className="aspect-[4/3] lg:aspect-[4/5]"

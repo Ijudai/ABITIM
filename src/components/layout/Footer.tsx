@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Container } from "@/components/ui/Container";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { homeCollections } from "@/data/collections";
+import { getVerifiedSocialLinks } from "@/lib/contact";
 import { siteConfig } from "@/lib/site";
 import { Wordmark } from "./Wordmark";
 
 const footerLinkClasses =
-  "inline-flex min-h-11 min-w-11 items-center font-sans text-small text-ivory underline decoration-sand/30 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-sand hover:decoration-sand focus-visible:outline-ivory";
+  "inline-flex min-h-11 min-w-11 items-center font-sans text-small text-ivory underline decoration-sand/30 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-sand hover:decoration-sand focus-visible:outline-ivory active:text-sand active:decoration-sand";
 
 type FooterGroup = {
   title: string;
@@ -44,6 +46,7 @@ async function getCurrentYear() {
 
 export async function Footer() {
   const year = await getCurrentYear();
+  const socialLinks = getVerifiedSocialLinks();
 
   return (
     <footer className="border-t border-line bg-charcoal text-ivory">
@@ -52,6 +55,23 @@ export async function Footer() {
           <div className="flex flex-col gap-5 md:col-span-2 lg:col-span-5">
             <Wordmark tone="inverse" />
             <p className="max-w-sm text-small text-sand">{siteConfig.description}</p>
+            {socialLinks.length > 0 ? (
+              <ul aria-label="Abitim on social media" className="-ml-3 flex flex-wrap gap-1">
+                {socialLinks.map((link) => (
+                  <li key={link.url}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Abitim on ${link.label} (opens in a new tab)`}
+                      className="inline-flex size-11 items-center justify-center rounded-xs text-ivory transition-[color,background-color] duration-150 hover:bg-white/10 hover:text-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory active:bg-white/15 active:text-sand"
+                    >
+                      <SocialIcon platform={link.platform} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
           <nav
@@ -81,7 +101,7 @@ export async function Footer() {
             </p>
             <Link
               href="/contact"
-              className="mt-2 inline-flex min-h-11 min-w-11 items-center font-sans text-button uppercase text-ivory underline decoration-sand/50 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-sand hover:decoration-sand focus-visible:outline-ivory"
+              className="mt-2 inline-flex min-h-11 min-w-11 items-center font-sans text-button uppercase text-ivory underline decoration-sand/50 underline-offset-4 transition-[color,text-decoration-color] duration-150 hover:text-sand hover:decoration-sand focus-visible:outline-ivory active:text-sand active:decoration-sand"
             >
               Enquire
             </Link>

@@ -71,7 +71,7 @@ export function ContactClosing() {
                   <a
                     href={telHref}
                     aria-label={`Call Abitim on ${siteConfig.phoneNumber}`}
-                    className="inline-flex min-h-11 items-center font-sans text-small text-ivory underline decoration-sand/40 underline-offset-4 transition-colors duration-200 hover:text-sand hover:decoration-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory"
+                    className="inline-flex min-h-11 items-center font-sans text-small text-ivory underline decoration-sand/40 underline-offset-4 transition-colors duration-200 hover:text-sand hover:decoration-sand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ivory active:text-sand active:decoration-sand"
                   >
                     Call {siteConfig.phoneNumber}
                   </a>

@@ -44,10 +44,12 @@ export function CatalogueIntro() {
           </div>
         </div>
 
-        <CatalogueMedia
-          caption={mediaCaption}
-          className="mt-10 aspect-[4/3] motion-safe:animate-reveal motion-safe:[animation-delay:120ms] sm:aspect-[16/9] lg:mt-14 lg:aspect-[21/9]"
-        />
+        <div className="mt-10 motion-safe:animate-mask motion-safe:[animation-delay:120ms] lg:mt-14">
+          <CatalogueMedia
+            caption={mediaCaption}
+            className="aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9]"
+          />
+        </div>
       </Container>
     </section>
   );

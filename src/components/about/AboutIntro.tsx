@@ -23,7 +23,7 @@ export function AboutIntro() {
             <p className="mt-5 max-w-md text-lead text-ink-muted">{description}</p>
           </div>
 
-          <div className="motion-safe:animate-reveal motion-safe:[animation-delay:120ms] lg:col-span-5 lg:col-start-8">
+          <div className="motion-safe:animate-mask motion-safe:[animation-delay:120ms] lg:col-span-5 lg:col-start-8">
             <AboutMedia
               caption={mediaCaption}
               className="aspect-[4/3] lg:aspect-[4/5]"

@@ -13,9 +13,9 @@ export function CraftsmanshipStory() {
       aria-labelledby="craftsmanship-heading"
       className="border-t border-line bg-ivory"
     >
-      <Container className="py-section-sm lg:py-section">
+      <Container className="py-section-sm lg:py-24">
         <div className="grid grid-cols-1 gap-10 md:gap-12 lg:grid-cols-12 lg:items-center lg:gap-x-12">
-          <ImageReveal className="lg:col-span-6 lg:col-start-1">
+          <ImageReveal variant="mask" className="lg:col-span-6 lg:col-start-1">
             <CraftsmanshipMedia
               caption={mediaCaption}
               className="aspect-[4/3] lg:aspect-[4/5]"

@@ -4,6 +4,8 @@ import { CustomFurnitureIdea } from "@/components/custom-furniture/CustomFurnitu
 import { CustomFurnitureIntro } from "@/components/custom-furniture/CustomFurnitureIntro";
 import { CustomFurnitureShare } from "@/components/custom-furniture/CustomFurnitureShare";
 import { CustomFurnitureSteps } from "@/components/custom-furniture/CustomFurnitureSteps";
+import { FullBleedBand } from "@/components/ui/FullBleedBand";
+import { editorialBands } from "@/data/editorial-bands";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,6 +20,7 @@ export default function CustomFurniturePage() {
     <>
       <CustomFurnitureIntro />
       <CustomFurnitureIdea />
+      <FullBleedBand band={editorialBands.customFurniture} />
       <CustomFurnitureShare />
       <CustomFurnitureSteps />
       <CustomFurnitureClosing />

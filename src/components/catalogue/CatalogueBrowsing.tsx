@@ -84,10 +84,10 @@ function CatalogueProductList() {
             >
               <Link
                 href={`/furniture/${product.slug}`}
-                className="group flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
+                className="group flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-5 transition-colors duration-150 hover:bg-ivory-hover/70 focus-visible:bg-ivory-hover/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal active:bg-ivory-hover"
               >
                 <span className="min-w-0">
-                  <span className="block text-subheading text-charcoal transition-colors duration-150 group-hover:text-walnut-deep">
+                  <span className="underline-draw block text-subheading text-charcoal group-hover:underline-draw-on group-hover:text-walnut-deep group-focus-visible:underline-draw-on group-focus-visible:text-walnut-deep group-active:underline-draw-on group-active:text-walnut-deep">
                     {product.name}
                   </span>
                   <span className="mt-1 block max-w-md text-body text-ink-muted">
@@ -112,7 +112,10 @@ function CatalogueProductList() {
                   <span className="font-sans text-label uppercase text-ink-muted">
                     {offeringLabel}
                   </span>
-                  <span aria-hidden="true" className="text-body text-walnut-deep">
+                  <span
+                    aria-hidden="true"
+                    className="arrow-nudge arrow-nudge-right text-body text-walnut-deep"
+                  >
                     →
                   </span>
                 </span>

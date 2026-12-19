@@ -1,5 +1,6 @@
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SocialIcon } from "@/components/ui/SocialIcon";
 import { contactContent } from "@/data/contact";
 import { getVerifiedSocialLinks } from "@/lib/contact";
 
@@ -37,10 +38,13 @@ export function ContactSocial() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 font-sans text-button uppercase text-walnut-deep underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:text-charcoal hover:decoration-walnut focus-visible:outline-2 focus-visible:outline-offset-2"
+                  className="group inline-flex min-h-11 items-center gap-2 font-sans text-button uppercase text-walnut-deep underline decoration-line-strong underline-offset-4 transition-colors duration-200 hover:text-charcoal hover:decoration-walnut focus-visible:outline-2 focus-visible:outline-offset-2 active:text-charcoal active:decoration-walnut"
                 >
+                  <SocialIcon platform={link.platform} />
                   {link.label}
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true" className="arrow-nudge arrow-nudge-diag">
+                    ↗
+                  </span>
                   <span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </li>

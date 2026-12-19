@@ -17,6 +17,7 @@ type PhotoFrameProps = {
   placeholder: ReactNode;
   priority?: boolean;
   zoomOnHover?: boolean;
+  parallax?: boolean;
   className?: string;
 };
 
@@ -29,32 +30,47 @@ export function PhotoFrame({
   placeholder,
   priority = false,
   zoomOnHover = false,
+  parallax = false,
   className,
 }: PhotoFrameProps) {
+  const photo = image.src ? (
+    <Image
+      src={image.src}
+      alt={image.alt}
+      fill
+      sizes={sizes}
+      quality={80}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
+      className={cn(
+        "object-cover",
+        zoomOnHover &&
+          "transition-transform duration-700 ease-out-soft group-hover:scale-[1.03] group-focus-within:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-focus-within:scale-100",
+      )}
+      style={{ objectPosition: image.focalPoint }}
+    />
+  ) : null;
+
   return (
     <figure
       aria-labelledby={image.src ? undefined : captionId}
       className={cn(
-        "relative w-full overflow-hidden rounded-xs border border-line bg-sand",
+        "relative w-full overflow-clip rounded-xs border border-line bg-sand",
         className,
       )}
     >
       {image.src ? (
-        <Image
-          src={image.src}
-          alt={image.alt}
-          fill
-          sizes={sizes}
-          quality={80}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : undefined}
-          className={cn(
-            "object-cover",
-            zoomOnHover &&
-              "transition-transform duration-700 ease-out-soft group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100",
-          )}
-          style={{ objectPosition: image.focalPoint }}
-        />
+        parallax ? (
+          /* The layer drifts ±4% with the scroll (globals.css); the 5% bleed
+             keeps the frame edges covered at both ends of the range. Both
+             clippers use overflow-clip, not overflow-hidden: hidden would
+             become the `view()` scroll container and freeze the timeline. */
+          <div className="absolute inset-0 overflow-clip">
+            <div className="parallax-media absolute -inset-[5%]">{photo}</div>
+          </div>
+        ) : (
+          photo
+        )
       ) : (
         <>
           {placeholder}

@@ -4,6 +4,8 @@ import { AboutIntro } from "@/components/about/AboutIntro";
 import { AboutOffers } from "@/components/about/AboutOffers";
 import { AboutPerspective } from "@/components/about/AboutPerspective";
 import { AboutSpaces } from "@/components/about/AboutSpaces";
+import { FullBleedBand } from "@/components/ui/FullBleedBand";
+import { editorialBands } from "@/data/editorial-bands";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -18,6 +20,7 @@ export default function AboutPage() {
     <>
       <AboutIntro />
       <AboutPerspective />
+      <FullBleedBand band={editorialBands.about} />
       <AboutOffers />
       <AboutSpaces />
       <AboutClosing />

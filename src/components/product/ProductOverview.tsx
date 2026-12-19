@@ -14,7 +14,7 @@ type ProductOverviewProps = {
 };
 
 const breadcrumbLinkClasses =
-  "inline-flex min-h-8 items-center text-ink-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal";
+  "inline-flex min-h-8 items-center text-ink-muted underline decoration-line-strong underline-offset-4 transition-colors duration-150 hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal active:text-charcoal";
 
 export function ProductOverview({
   product,
