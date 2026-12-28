@@ -13,7 +13,7 @@ export const size = {
 
 export const contentType = "image/png";
 
-// Generated once at build time from the approved homepage photograph and the
+// Generated once at build time from the homepage hero poster frame and the
 // brand fonts already used by the site. Nothing here ships to the browser.
 const hero = getImageAsset("home.hero").src;
 
@@ -41,18 +41,22 @@ export default function OpengraphImage() {
           backgroundColor: "#24211E",
         }}
       >
+        {/* The hero still is the film's opening frame, so it carries the film's
+            ~9.6% widescreen matte; oversize the image and shift it up so the
+            card shows only the clean full-bleed picture area, past the matte's
+            couple of soft edge rows. */}
         {/* eslint-disable-next-line @next/next/no-img-element -- satori renders a raw img; next/image does not run inside ImageResponse */}
         <img
           src={heroSrc}
           alt=""
           style={{
             position: "absolute",
-            top: 0,
+            top: -82,
             left: 0,
-            width: "100%",
-            height: "100%",
+            width: 1200,
+            height: 792,
             objectFit: "cover",
-            objectPosition: "50% 58%",
+            objectPosition: "50% 50%",
           }}
         />
         {/* Weight the lower edge and the wordmark column, as the hero does. */}

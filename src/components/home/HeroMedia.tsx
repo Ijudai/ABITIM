@@ -3,10 +3,12 @@ import { getImageAsset } from "@/data/image-assets";
 import { HeroVideo } from "./HeroVideo";
 
 /**
- * Full-bleed hero media layer. The photograph is the LCP element and the
- * permanent fallback; `HeroVideo` mounts a muted looping film above it only
- * when motion is welcome, fading in over the still once it plays. Scrims sit
- * above both, so copy legibility never depends on the film's current frame.
+ * Full-bleed hero media layer. The still — the poster frame of the hero film —
+ * is the LCP element and the permanent fallback; `HeroVideo` mounts the muted
+ * looping film above it only when motion is welcome, fading in over the still
+ * once it plays. The still shares the film's crop and object-position, so the
+ * handoff is invisible. Scrims sit above both, so copy legibility never
+ * depends on the film's current frame.
  */
 export function HeroMedia() {
   const image = getImageAsset("home.hero");
@@ -23,7 +25,7 @@ export function HeroMedia() {
             quality={80}
             loading="eager"
             fetchPriority="high"
-            className="object-cover object-[55%_50%] md:object-[50%_58%] lg:object-[50%_62%]"
+            className="object-cover object-[62%_50%] md:object-[60%_58%] lg:object-[60%_62%]"
           />
         ) : (
           <div aria-hidden="true" className="absolute inset-0 bg-sand" />

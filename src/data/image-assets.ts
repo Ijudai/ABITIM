@@ -116,21 +116,21 @@ export const imageAssets: Record<ImageAssetId, ImageAsset> = {
     page: "/",
     component: "HeroMedia",
     directory: "hero",
-    filename: "home-hero-editorial.jpeg",
+    filename: "home-hero-living-poster.jpeg",
     status: "supplied",
     placeholderLabel: "Hero image placeholder",
     placeholderSubject:
       "Line study of an interior with an arch, console and vessel.",
     intendedSubject:
-      "Premium editorial photograph of a Black Nigerian furniture craftsman shaping a wooden dining chair with a hand plane in a neat, professional Nigerian woodworking workshop: painted block walls, louvred daylight windows, organised hand tools, timber storage and a workbench. Craftsman set toward the right, calm negative space on the left for the hero copy.",
+      "Opening frame of the hero film (`hero/home-hero-living.mp4`): a Black Nigerian furniture craftsman planing the crest rail of a wooden dining chair at a workshop bench, with tool shelves, a bright window wall and the workshop in soft focus behind. The craftsman and chair sit right of centre and the workshop wall stays calm on the left for the copy. The frame carries the film's opening widescreen matte (69–70 px black bands top and bottom of 720, about 9.6%), which the film opens to full bleed by 2 s; using the film's first frame keeps the still-to-film handoff invisible.",
     aspect: { mobile: "16/9", md: "16/9", lg: "16/9" },
     minDimensions: { width: 2400, height: 1350 },
     desktopCrop:
-      "Full-bleed band at lg; keep the craftsman, his hands and the chair crest right of the copy column, with the calm left wall retained for text.",
+      "Full-bleed band at lg; keep the craftsman, his hands, the plane and the chair right of the copy column, with the calm left workshop wall retained for text.",
     mobileCrop:
-      "Portrait crop cut from the 16:9 master at 55% horizontal focus; keep the craftsman's face, hand plane and chair crest inside the band and leave the left side clear beneath the stacked copy.",
-    focalPoint: "55% 50% phones; 50% 58% md; 50% 62% lg",
-    alt: "A Nigerian furniture craftsman shaping the crest rail of a wooden dining chair in his workshop.",
+      "Portrait crop cut from the 16:9 frame at 62% horizontal focus, matching the film's object-position in the same layer; keep the craftsman, chair and bench inside the right-hand band above the stacked copy.",
+    focalPoint: "62% 50% phones; 60% 58% md; 60% 62% lg",
+    alt: "A Nigerian furniture craftsman planing the crest rail of a wooden dining chair on a workbench in his workshop.",
   },
   "home.collection.living-room": {
     id: "home.collection.living-room",
