@@ -109,12 +109,7 @@ export async function Footer() {
         </div>
 
         <div className="mt-12 border-t border-ivory/15 pt-6">
-          <p className="max-w-3xl text-small text-sand">
-            Some imagery on this website is AI-generated and used for
-            illustrative purposes. It does not necessarily represent
-            Abitim&apos;s actual workshop, staff, or available furniture.
-          </p>
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-small text-sand">
               © {year} Abitim Luxury Furniture Enterprise.
             </p>

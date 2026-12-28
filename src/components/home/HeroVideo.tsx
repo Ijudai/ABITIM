@@ -110,7 +110,7 @@ export function HeroVideo() {
       onPlaying={() => setPlaying(true)}
       onError={() => setFailed(true)}
       className={cn(
-        "pointer-events-none absolute inset-0 size-full object-cover object-[55%_50%] transition-opacity duration-700 ease-out-soft md:object-[50%_58%] lg:object-[50%_62%]",
+        "pointer-events-none absolute inset-0 size-full object-cover object-[62%_50%] transition-opacity duration-700 ease-out-soft md:object-[60%_58%] lg:object-[60%_62%]",
         playing ? "opacity-100" : "opacity-0",
       )}
       data-hero-video={playing ? "playing" : "loading"}
