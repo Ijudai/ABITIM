@@ -253,7 +253,7 @@ export const catalogueContent: CatalogueContent = {
     eyebrow: "The Abitim catalogue",
     title: "Furniture for the rooms that shape your everyday.",
     description:
-      "The online catalogue is organised by room — living room, dining, and bedroom and storage. Pieces are not listed yet; until they are, browse the rooms below or begin a conversation about what you need.",
+      "Explore furniture for the living room, dining room, and bedroom and storage, designed and made by Abitim. Found a piece you love, or have a room in mind? Tell us what you are looking for and let's create furniture that fits the way you live.",
     descriptionWithPieces:
       "The online catalogue is organised by room — living room, dining, and bedroom and storage. Each listed piece opens its own page with the details Abitim has confirmed; browse the rooms below or begin a conversation about what you need.",
     mediaCaption:
