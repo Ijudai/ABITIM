@@ -18,7 +18,7 @@ export function CatalogueIntro() {
   return (
     <section aria-labelledby="catalogue-heading" className="bg-ivory">
       <Container className="pt-8 pb-section-sm sm:pt-10 lg:pt-16 lg:pb-16">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end lg:gap-x-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start lg:gap-x-12">
           <div className="motion-safe:animate-rise lg:col-span-7">
             <div className="flex items-center gap-4">
               <span aria-hidden="true" className="h-px w-10 shrink-0 bg-line-strong" />
@@ -29,7 +29,7 @@ export function CatalogueIntro() {
             </h1>
           </div>
 
-          <div className="lg:col-span-4 lg:col-start-9 lg:justify-self-end">
+          <div className="lg:col-span-4 lg:col-start-9 lg:mt-10 lg:justify-self-end">
             <p className="max-w-md text-lead text-ink-muted">
               {hasPieces ? descriptionWithPieces : description}
             </p>

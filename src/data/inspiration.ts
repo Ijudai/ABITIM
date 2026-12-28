@@ -82,7 +82,7 @@ export type InspirationContent = {
 export const inspirationContent: InspirationContent = {
   intro: {
     eyebrow: "Inspiration",
-    title: "Find Your Next Favourite Piece",
+    title: "Find your next favourite piece.",
     description:
       "Explore furniture ideas and thoughtful interiors. Find a design you love, then let us discuss how it could be made for your space.",
     note: "These are conceptual design references, not existing Abitim products. Nothing is shown as stock, and no listing implies price or availability. Each WhatsApp enquiry opens with a message you can review before sending.",
@@ -103,7 +103,7 @@ export const inspirationContent: InspirationContent = {
   },
   invitation: {
     eyebrow: "Custom furniture",
-    title: "Have Something Different in Mind?",
+    title: "Have something different in mind?",
     description:
       "Found an idea you love? Tell us what caught your eye and let's discuss a piece designed around your space.",
     action: { label: "Start a custom enquiry", href: "/custom-furniture" },

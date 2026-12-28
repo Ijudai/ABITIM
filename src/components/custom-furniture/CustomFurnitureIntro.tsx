@@ -19,7 +19,7 @@ export function CustomFurnitureIntro() {
   return (
     <section aria-labelledby="custom-furniture-heading" className="bg-ivory">
       <Container className="pt-8 pb-section-sm sm:pt-10 lg:pt-16 lg:pb-16">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-x-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-x-12">
           <div className="motion-safe:animate-rise lg:col-span-7">
             <div className="flex items-center gap-4">
               <span aria-hidden="true" className="h-px w-10 shrink-0 bg-line-strong" />
