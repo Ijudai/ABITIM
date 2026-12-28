@@ -20,7 +20,8 @@ const roomLinks: readonly SectionNavItem[] = catalogueCategories.map(
 );
 
 export function CatalogueRooms() {
-  const { eyebrow, title, description, emptyState } = catalogueContent.rooms;
+  const { eyebrow, title, description, madeToOrderNote } =
+    catalogueContent.rooms;
   const offeringLabels = catalogueContent.product.offeringLabels;
 
   return (
@@ -142,7 +143,7 @@ export function CatalogueRooms() {
                     </ul>
                   ) : (
                     <p className="mt-6 max-w-sm border-t border-line pt-4 text-small text-ink-muted">
-                      {emptyState}
+                      {madeToOrderNote}
                     </p>
                   )}
                 </div>

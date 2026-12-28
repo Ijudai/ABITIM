@@ -109,7 +109,7 @@ export const aboutContent: AboutPageContent = {
         index: "01",
         title: "Ready-made furniture",
         description:
-          "Explore the furniture catalogue, organised by room. Ready-made pieces are published there as they become available.",
+          "Explore the furniture catalogue, organised by room, with made-to-order pieces and ready-made furniture to choose from.",
         action: { label: "Explore the furniture", href: "/furniture" },
       },
       {

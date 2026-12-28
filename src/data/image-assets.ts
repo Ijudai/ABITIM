@@ -28,6 +28,21 @@ export type ImageAssetId =
   | "catalogue.room.living-room"
   | "catalogue.room.dining"
   | "catalogue.room.bedroom-storage"
+  | "catalogue.made.rattan-lounge-chair"
+  | "catalogue.made.chaise-sectional"
+  | "catalogue.made.round-coffee-table"
+  | "catalogue.made.fluted-media-console"
+  | "catalogue.made.open-bookshelf"
+  | "catalogue.made.round-pedestal-dining-table"
+  | "catalogue.made.boucle-dining-chair"
+  | "catalogue.made.fluted-sideboard"
+  | "catalogue.made.woven-bar-stool"
+  | "catalogue.made.bar-trolley"
+  | "catalogue.made.curved-headboard-bed"
+  | "catalogue.made.three-drawer-nightstand"
+  | "catalogue.made.six-drawer-dresser"
+  | "catalogue.made.dressing-table"
+  | "catalogue.made.foot-of-bed-bench"
   | "custom-furniture.intro"
   | "about.intro"
   | "about.room.living-room"
@@ -59,6 +74,7 @@ export type ImageDirectory =
   | "craftsmanship"
   | "inspiration-furniture"
   | "inspiration-rooms"
+  | "made-to-order"
   | "brand";
 
 export type PlaceholderLabel =
@@ -438,6 +454,317 @@ export const imageAssets: Record<ImageAssetId, ImageAsset> = {
     mobileCrop: "4:3; wardrobe and bed fill the card.",
     focalPoint: "50% 50%",
     alt: "Bedroom with timber storage, layered linen and a calm neutral palette.",
+  },
+
+  /*
+   * Made-to-order collection (Phase 14.06).
+   *
+   * Fifteen conceptual studio photographs of pieces Abitim can make to order,
+   * five per room, in the same photographic identity as the Inspiration
+   * studies: warm natural daylight, ivory/sand/walnut palette, the complete
+   * piece in a 4:5 portrait frame, restrained styling, no text, logos, people,
+   * prices or claims. Masters are 1024×1280 JPEGs resampled from
+   * 895×1120–1024×1280 generations.
+   */
+  "catalogue.made.rattan-lounge-chair": {
+    id: "catalogue.made.rattan-lounge-chair",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "rattan-lounge-chair.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a walnut lounge chair with woven cane side panels and an ivory cushion beside a tall window.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete chair with breathing room above and visible floor below.",
+    mobileCrop:
+      "Portrait 4:5; chair centred, window and planting at the edges.",
+    focalPoint: "50% 50%",
+    alt: "Walnut lounge chair with woven cane side panels and an ivory cushion beside a tall window.",
+  },
+  "catalogue.made.chaise-sectional": {
+    id: "catalogue.made.chaise-sectional",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "chaise-sectional.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a low modular sectional in warm sand bouclé with rounded arms, a charcoal accent cushion and a round walnut table at its edge.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; both runs of the sectional in frame with rug and wall breathing room above.",
+    mobileCrop:
+      "Portrait 4:5; sectional centred with the table cropped at the right edge.",
+    focalPoint: "50% 50%",
+    alt: "Low modular sectional sofa in warm sand bouclé with a charcoal cushion and a round walnut table at its edge.",
+  },
+  "catalogue.made.round-coffee-table": {
+    id: "catalogue.made.round-coffee-table",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "round-coffee-table.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a low round coffee table with a honed travertine top and a fluted walnut drum base on an ivory wool rug.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete table centred with rug around it and a sofa edge at the left.",
+    mobileCrop:
+      "Portrait 4:5; table and travertine top in frame, bowl visible on top.",
+    focalPoint: "50% 50%",
+    alt: "Round coffee table with a pale travertine top and a fluted walnut drum base on an ivory rug.",
+  },
+  "catalogue.made.fluted-media-console": {
+    id: "catalogue.made.fluted-media-console",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "fluted-media-console.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a long low walnut media console with fluted and framed doors, brass pulls and tapered legs against an ivory plaster wall.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete console in frame with generous wall above and floor below.",
+    mobileCrop:
+      "Portrait 4:5; console front and door panels centred, vase and books visible on top.",
+    focalPoint: "50% 50%",
+    alt: "Low walnut media console with fluted and panelled doors, brass pulls and tapered legs against an ivory wall.",
+  },
+  "catalogue.made.open-bookshelf": {
+    id: "catalogue.made.open-bookshelf",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "open-bookshelf.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a tall open walnut bookshelf with slim shelves and a closed two-door cabinet at its base, styled with books and ceramics.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete shelving unit in frame with wall breathing room above and floor below.",
+    mobileCrop:
+      "Portrait 4:5; full shelving wall centred, lower cabinet visible.",
+    focalPoint: "50% 50%",
+    alt: "Open walnut bookshelf with a closed two-door cabinet at its base, styled with books and ceramics.",
+  },
+  "catalogue.made.round-pedestal-dining-table": {
+    id: "catalogue.made.round-pedestal-dining-table",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "round-pedestal-dining-table.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a round walnut dining table on a sculpted pedestal of four curved supports, with two ivory chairs and a woven pendant above.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete table and pedestal in frame with headroom for the pendant.",
+    mobileCrop:
+      "Portrait 4:5; round tabletop and pedestal centred, chairs at the far side.",
+    focalPoint: "50% 50%",
+    alt: "Round walnut dining table with a sculpted pedestal base and two ivory upholstered chairs beneath a woven pendant.",
+  },
+  "catalogue.made.boucle-dining-chair": {
+    id: "catalogue.made.boucle-dining-chair",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "boucle-dining-chair.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a single dining chair upholstered in ivory bouclé with a rounded curved back and tapered walnut legs in warm daylight.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete chair centred with breathing room above and floor below.",
+    mobileCrop:
+      "Portrait 4:5; chair centred, rounded back and walnut legs in frame.",
+    focalPoint: "50% 50%",
+    alt: "Ivory bouclé dining chair with a rounded curved back and tapered walnut legs in warm daylight.",
+  },
+  "catalogue.made.fluted-sideboard": {
+    id: "catalogue.made.fluted-sideboard",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "fluted-sideboard.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a long low walnut sideboard with fluted doors, brass knobs and tapered legs, styled with ceramic vases and a stone bowl beneath a framed artwork.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete sideboard in frame with artwork and window light above.",
+    mobileCrop:
+      "Portrait 4:5; fluted sideboard front centred with vases on top.",
+    focalPoint: "50% 50%",
+    alt: "Long walnut sideboard with fluted doors, brass knobs and tapered legs beneath a framed artwork.",
+  },
+  "catalogue.made.woven-bar-stool": {
+    id: "catalogue.made.woven-bar-stool",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "woven-bar-stool.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a walnut counter-height stool with a woven cane seat and backrest and a brass footrest beside a stone counter.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete stool in frame with breathing room above and floor below.",
+    mobileCrop:
+      "Portrait 4:5; stool centred, woven back and cane seat readable.",
+    focalPoint: "50% 50%",
+    alt: "Walnut counter stool with a woven cane seat and backrest and a brass footrest beside a stone counter.",
+  },
+  "catalogue.made.bar-trolley": {
+    id: "catalogue.made.bar-trolley",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "bar-trolley.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a slim walnut drinks trolley with two trays, a raised handle and brass castors, holding a bottle and two glasses.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete trolley in frame with wall breathing room above and floor below.",
+    mobileCrop:
+      "Portrait 4:5; trolley centred, both trays and castors visible.",
+    focalPoint: "50% 50%",
+    alt: "Walnut drinks trolley with two trays, a raised handle and brass castors, holding a bottle and two glasses.",
+  },
+  "catalogue.made.curved-headboard-bed": {
+    id: "catalogue.made.curved-headboard-bed",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "curved-headboard-bed.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a bed with a tall softly curved ivory bouclé headboard, layered linen bedding and a low walnut plinth in a calm bedroom.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete bed in frame with wall breathing room above and floor below.",
+    mobileCrop:
+      "Portrait 4:5; curved headboard and linen bedding centred, plinth visible.",
+    focalPoint: "50% 50%",
+    alt: "Bed with a softly curved ivory bouclé headboard, layered linen and a low walnut plinth in a calm bedroom.",
+  },
+  "catalogue.made.three-drawer-nightstand": {
+    id: "catalogue.made.three-drawer-nightstand",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "three-drawer-nightstand.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a compact three-drawer walnut nightstand with rounded corners, brass knobs and tapered legs, with a ceramic lamp and book on top beside a bed.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete nightstand in frame with the bed edge behind and lamp above.",
+    mobileCrop:
+      "Portrait 4:5; nightstand centred, three drawers and brass knobs visible.",
+    focalPoint: "50% 50%",
+    alt: "Three-drawer walnut nightstand with rounded corners and brass knobs beside a bed, with a ceramic lamp on top.",
+  },
+  "catalogue.made.six-drawer-dresser": {
+    id: "catalogue.made.six-drawer-dresser",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "six-drawer-dresser.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a six-drawer walnut dresser with fluted drawer fronts, brass pulls and tapered legs against an ivory wall, styled with a vase and stone bowl.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete dresser in frame with generous wall above and floor below.",
+    mobileCrop:
+      "Portrait 4:5; fluted drawer fronts centred, vase and bowl visible on top.",
+    focalPoint: "50% 50%",
+    alt: "Six-drawer walnut dresser with fluted drawer fronts, brass pulls and tapered legs against an ivory wall.",
+  },
+  "catalogue.made.dressing-table": {
+    id: "catalogue.made.dressing-table",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "dressing-table.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a slim walnut dressing table with a single drawer and an arched mirror above, with an ivory upholstered stool tucked beneath in a calm bedroom.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete table, arched mirror and stool in frame with floor below.",
+    mobileCrop:
+      "Portrait 4:5; mirror and table stacked in frame, stool centred beneath.",
+    focalPoint: "50% 50%",
+    alt: "Walnut dressing table with a single drawer and arched mirror, with an ivory upholstered stool tucked beneath.",
+  },
+  "catalogue.made.foot-of-bed-bench": {
+    id: "catalogue.made.foot-of-bed-bench",
+    page: "/furniture",
+    component: "CatalogueMadeToOrder",
+    directory: "made-to-order",
+    filename: "foot-of-bed-bench.jpeg",
+    status: "supplied",
+    placeholderLabel: "Photography pending",
+    placeholderSubject: "Abstract frame study; no furniture is depicted.",
+    intendedSubject:
+      "Made-to-order concept: a cushioned bench in warm sand bouclé with slim walnut legs and a stretcher at the foot of a made bed with ivory linen.",
+    aspect: { mobile: "4/5", lg: "4/5" },
+    minDimensions: { width: 1024, height: 1280 },
+    desktopCrop:
+      "Portrait 4:5; complete bench in frame with the bed edge behind and floor below.",
+    mobileCrop:
+      "Portrait 4:5; bench centred with the linen bed behind it.",
+    focalPoint: "50% 50%",
+    alt: "Upholstered bench in warm sand bouclé with walnut legs and a stretcher at the foot of a made bed.",
   },
 
   /*

@@ -2,6 +2,7 @@ import {
   homeCollections,
   type CollectionMotif,
 } from "@/data/collections";
+import type { ImageAssetId } from "@/data/image-assets";
 
 export type CatalogueLink = {
   label: string;
@@ -166,6 +167,148 @@ export function getCatalogueCategory(
   return catalogueCategories.find((category) => category.id === room);
 }
 
+/**
+ * A made-to-order piece in the /furniture collection gallery. These are
+ * designs Abitim can make to order, not verified catalogue products: there are
+ * no prices, dimensions, materials, finishes, stock or availability fields, and
+ * nothing here creates a product detail page.
+ */
+export type MadeToOrderPiece = {
+  /** Stable anchor id used by enquiry references. */
+  id: string;
+  name: string;
+  room: CollectionMotif;
+  /** Short editorial description of the design, never a specification. */
+  description: string;
+  imageAssetId: ImageAssetId;
+};
+
+export const madeToOrderCollection: readonly MadeToOrderPiece[] = [
+  // Living room
+  {
+    id: "made-to-order-rattan-lounge-chair",
+    name: "Rattan Lounge Chair",
+    room: "living-room",
+    description:
+      "A walnut lounge chair with woven cane side panels and a deep ivory cushion, made to sit beside a window.",
+    imageAssetId: "catalogue.made.rattan-lounge-chair",
+  },
+  {
+    id: "made-to-order-boucle-sectional",
+    name: "Bouclé Sectional",
+    room: "living-room",
+    description:
+      "A low, deep sectional in warm bouclé with softly rounded arms, sized to wrap the corner of a room.",
+    imageAssetId: "catalogue.made.chaise-sectional",
+  },
+  {
+    id: "made-to-order-travertine-coffee-table",
+    name: "Travertine Coffee Table",
+    room: "living-room",
+    description:
+      "A low round table pairing a honed travertine top with a fluted walnut drum base.",
+    imageAssetId: "catalogue.made.round-coffee-table",
+  },
+  {
+    id: "made-to-order-fluted-media-console",
+    name: "Fluted Media Console",
+    room: "living-room",
+    description:
+      "A long low console with fluted and framed doors, brass pulls and tapered walnut legs.",
+    imageAssetId: "catalogue.made.fluted-media-console",
+  },
+  {
+    id: "made-to-order-open-bookshelf",
+    name: "Open Bookshelf",
+    room: "living-room",
+    description:
+      "Tall slim walnut shelving above a closed two-door cabinet, for books, ceramics and the objects a room collects.",
+    imageAssetId: "catalogue.made.open-bookshelf",
+  },
+  // Dining
+  {
+    id: "made-to-order-round-pedestal-table",
+    name: "Round Pedestal Table",
+    room: "dining",
+    description:
+      "A round walnut dining table on a sculpted pedestal, made for long meals and easy conversation.",
+    imageAssetId: "catalogue.made.round-pedestal-dining-table",
+  },
+  {
+    id: "made-to-order-boucle-dining-chair",
+    name: "Bouclé Dining Chair",
+    room: "dining",
+    description:
+      "A softly rounded dining chair in ivory bouclé on slender tapered walnut legs.",
+    imageAssetId: "catalogue.made.boucle-dining-chair",
+  },
+  {
+    id: "made-to-order-fluted-sideboard",
+    name: "Fluted Sideboard",
+    room: "dining",
+    description:
+      "A long low sideboard with fluted doors, brass knobs and tapered legs, for dining storage and serving.",
+    imageAssetId: "catalogue.made.fluted-sideboard",
+  },
+  {
+    id: "made-to-order-woven-bar-stool",
+    name: "Woven Bar Stool",
+    room: "dining",
+    description:
+      "A counter-height stool in walnut with a woven cane seat and backrest and a slim brass footrest.",
+    imageAssetId: "catalogue.made.woven-bar-stool",
+  },
+  {
+    id: "made-to-order-bar-trolley",
+    name: "Bar Trolley",
+    room: "dining",
+    description:
+      "A slim walnut drinks trolley with two trays, a raised handle and brass castors, ready for serving.",
+    imageAssetId: "catalogue.made.bar-trolley",
+  },
+  // Bedroom & storage
+  {
+    id: "made-to-order-curved-headboard-bed",
+    name: "Curved Headboard Bed",
+    room: "bedroom-storage",
+    description:
+      "A bed with a tall softly curved bouclé headboard, layered linen and a low walnut plinth.",
+    imageAssetId: "catalogue.made.curved-headboard-bed",
+  },
+  {
+    id: "made-to-order-three-drawer-nightstand",
+    name: "Three-Drawer Nightstand",
+    room: "bedroom-storage",
+    description:
+      "A compact walnut nightstand with rounded corners, three drawers and small brass knobs.",
+    imageAssetId: "catalogue.made.three-drawer-nightstand",
+  },
+  {
+    id: "made-to-order-six-drawer-dresser",
+    name: "Six-Drawer Dresser",
+    room: "bedroom-storage",
+    description:
+      "A low six-drawer dresser with fluted fronts, brass pulls and gently splayed walnut legs.",
+    imageAssetId: "catalogue.made.six-drawer-dresser",
+  },
+  {
+    id: "made-to-order-dressing-table",
+    name: "Dressing Table",
+    room: "bedroom-storage",
+    description:
+      "A slim walnut dressing table with a single drawer and an arched mirror, with a stool tucked beneath.",
+    imageAssetId: "catalogue.made.dressing-table",
+  },
+  {
+    id: "made-to-order-foot-of-bed-bench",
+    name: "Foot-of-Bed Bench",
+    room: "bedroom-storage",
+    description:
+      "A cushioned sand bouclé bench on slim walnut legs, made to finish the end of a bed.",
+    imageAssetId: "catalogue.made.foot-of-bed-bench",
+  },
+];
+
 export type CatalogueProductContent = {
   detailsEyebrow: string;
   detailsTitle: string;
@@ -217,21 +360,20 @@ export type CatalogueContent = {
     mediaCaption: string;
     enquiryLabel: string;
   };
-  /** Shared catalogue enquiry, used at the top and in the empty state. */
+  /** Shared catalogue enquiry, used at the top and in the made-to-order section. */
   enquiryMessage: string;
   rooms: {
     eyebrow: string;
     title: string;
     description: string;
-    emptyState: string;
+    madeToOrderNote: string;
   };
-  status: {
+  madeToOrder: {
     eyebrow: string;
     title: string;
-    paragraphs: readonly [string, string];
-    primaryAction: { label: string };
-    secondaryAction: CatalogueLink;
+    description: string;
     note: string;
+    actionLabel: string;
   };
   invitation: {
     eyebrow: string;
@@ -253,7 +395,7 @@ export const catalogueContent: CatalogueContent = {
     eyebrow: "The Abitim catalogue",
     title: "Furniture for the rooms that shape your everyday.",
     description:
-      "Explore furniture for the living room, dining room, and bedroom and storage, designed and made by Abitim. Found a piece you love, or have a room in mind? Tell us what you are looking for and let's create furniture that fits the way you live.",
+      "Explore furniture for the living room, dining room, and bedroom and storage, designed and made to order by Abitim. Found a piece you love, or have a room in mind? Tell us what you are looking for and let's create furniture that fits the way you live.",
     descriptionWithPieces:
       "The online catalogue is organised by room — living room, dining, and bedroom and storage. Each listed piece opens its own page with the details Abitim has confirmed; browse the rooms below or begin a conversation about what you need.",
     mediaCaption:
@@ -261,30 +403,28 @@ export const catalogueContent: CatalogueContent = {
     enquiryLabel: "Message Abitim on WhatsApp",
   },
   enquiryMessage:
-    "Hello Abitim Luxury Furniture Enterprise, I'd like to ask about a piece of furniture. I understand the online catalogue is not published yet, and I'd like to tell you what I am looking for.",
+    "Hello Abitim Luxury Furniture Enterprise, I'd like to ask about a piece of furniture. Let me tell you what I am looking for.",
   rooms: {
     eyebrow: "Browse by room",
     title: "Start with the room you have in mind.",
     description:
-      "Each room is presented as we approach it rather than as a list of stock. Individual pieces will be added to these rooms as they are published.",
-    emptyState: "No pieces are listed for this room yet.",
+      "Each room is approached for the way it is lived in, and furnished with pieces made to order.",
+    madeToOrderNote:
+      "Every piece for this room is made to order — ask us about dimensions, timber and upholstery.",
   },
-  status: {
-    eyebrow: "Catalogue status",
-    title: "The online catalogue is not published yet.",
-    paragraphs: [
-      "No ready-made pieces are listed online at the moment. When the catalogue is published, each piece will appear here with its details and imagery.",
-      "If you are furnishing a room now, tell us what you are looking for and we will let you know what can be made or what may be available.",
-    ],
-    primaryAction: { label: "Enquire about a piece" },
-    secondaryAction: { label: "Back to the rooms", href: "#rooms" },
-    note: "No prices or stock levels are shown until they are confirmed.",
+  madeToOrder: {
+    eyebrow: "Made-to-order collection",
+    title: "More pieces to choose from.",
+    description:
+      "A wider look at the furniture Abitim can make. Every piece is made to order — in the timber, upholstery and dimensions that suit your room. Find one you love, or bring us an idea of your own.",
+    note: "The pieces shown here are made-to-order designs, not stock. Dimensions, materials and finishes are confirmed with you before anything is made.",
+    actionLabel: "Enquire about this piece",
   },
   invitation: {
     eyebrow: "Custom furniture",
     title: "A piece made around your room.",
     description:
-      "If what you need is not here yet, Abitim can make furniture around your space, your preferences and the way you live.",
+      "Have a room, a measurement or an idea in mind? Abitim can make furniture around your space, your preferences and the way you live.",
     action: { label: "Discuss a custom piece", href: "/custom-furniture" },
   },
   product: {
@@ -334,7 +474,7 @@ export const catalogueContent: CatalogueContent = {
     eyebrow: "Not found",
     title: "This page is not in the catalogue.",
     description:
-      "The address may be mistyped, or the page may not be published yet. Abitim lists only confirmed pieces and pages.",
+      "The address may be mistyped, or the piece may have moved. Browse the made-to-order collection or commission a piece of your own.",
     primaryAction: { label: "Browse the catalogue", href: "/furniture" },
     secondaryAction: { label: "Commission a piece", href: "/custom-furniture" },
   },

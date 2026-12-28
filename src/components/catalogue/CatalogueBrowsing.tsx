@@ -1,66 +1,16 @@
 import Link from "next/link";
 import { Reveal } from "@/components/motion/Reveal";
-import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
-import { WhatsAppEnquiryAction } from "@/components/whatsapp/WhatsAppEnquiryAction";
 import {
   catalogueContent,
   getCatalogueCategory,
   getOrderedProducts,
 } from "@/data/catalogue";
 
-function CatalogueEmptyState() {
-  const { eyebrow, title, paragraphs, primaryAction, secondaryAction, note } =
-    catalogueContent.status;
-
-  return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-      <div className="lg:col-span-5">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h2
-          id="catalogue-browsing-heading"
-          className="mt-5 max-w-md text-section text-charcoal"
-        >
-          {title}
-        </h2>
-      </div>
-
-      <div className="lg:col-span-6 lg:col-start-7">
-        <div className="space-y-4 text-body text-ink-muted">
-          {paragraphs.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-          <WhatsAppEnquiryAction
-            label={primaryAction.label}
-            message={catalogueContent.enquiryMessage}
-            variant="secondary"
-            size="md"
-            className="w-full sm:w-auto"
-          />
-          <Button
-            href={secondaryAction.href}
-            variant="text"
-            size="md"
-            className="w-full sm:w-auto"
-          >
-            {secondaryAction.label}
-          </Button>
-        </div>
-
-        <p className="mt-6 border-t border-line-strong/60 pt-4 text-small text-ink-muted">
-          {note}
-        </p>
-      </div>
-    </div>
-  );
-}
-
 function CatalogueProductList() {
   const products = getOrderedProducts();
+  const offeringLabels = catalogueContent.product.offeringLabels;
 
   return (
     <>
@@ -74,8 +24,7 @@ function CatalogueProductList() {
       <ul className="mt-10 border-y border-line-strong/60">
         {products.map((product) => {
           const category = getCatalogueCategory(product.room);
-          const offeringLabel =
-            catalogueContent.product.offeringLabels[product.offering];
+          const offeringLabel = offeringLabels[product.offering];
 
           return (
             <li
@@ -129,6 +78,10 @@ function CatalogueProductList() {
 }
 
 export function CatalogueBrowsing() {
+  if (getOrderedProducts().length === 0) {
+    return null;
+  }
+
   return (
     <section
       aria-labelledby="catalogue-browsing-heading"
@@ -136,11 +89,7 @@ export function CatalogueBrowsing() {
     >
       <Container className="py-section-sm lg:py-section">
         <Reveal>
-          {getOrderedProducts().length === 0 ? (
-            <CatalogueEmptyState />
-          ) : (
-            <CatalogueProductList />
-          )}
+          <CatalogueProductList />
         </Reveal>
       </Container>
     </section>
